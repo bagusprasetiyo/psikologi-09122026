@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tryout Psikotes: Asosiasi Kata dan Kecermatan Simbol</title>
+<meta name="claude:search" content="Aplikasi tryout psikotes berbahasa Indonesia dengan dua tes berurutan: asosiasi kata (100 soal, 60 menit) dan kecermatan simbol (60 menit). Siswa mengisi nama lengkap, lalu mendapat pembahasan psikologis di akhir. Tampilan kartu biru navy dengan sorotan kuning, mirip latihan soal Pamong Academy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Inter:wght@500;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf0f4;--grid:#d3dde6;--card:#fff;--ink:#0f1f3d;--mut:#8593a8;--pri:#2a5aa8;--yel:#f0b400;--red:#d03238;--line:#0f1f3d;--soft:#e9f0fb;--ok:#1e8f55;--bad:#d03238;--sh:#0f1f3d;--btn:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1429;--grid:#16233f;--card:#14213d;--ink:#eef3fb;--mut:#7f8fab;--pri:#6b9be8;--line:#9fb4d6;--soft:#1b2c52;--sh:#000;--btn:#0b1429}}
+:root[data-theme="dark"]{--bg:#0b1429;--grid:#16233f;--card:#14213d;--ink:#eef3fb;--mut:#7f8fab;--pri:#6b9be8;--line:#9fb4d6;--soft:#1b2c52;--sh:#000;--btn:#0b1429}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500;line-height:1.5;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px;font:600 11px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.brand{display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:3px;background:var(--pri)}
+h1,.q,.opt,.pill,.tm span,.btn,.stat b,.res h3,summary{font-family:Bitter,Georgia,"Times New Roman",serif}
+h1{font-size:30px;line-height:1.2;font-weight:800;margin:22px 0 22px;letter-spacing:-.4px;text-align:center}
+mark{background:none;color:inherit;padding:0}
+.bar+.card,.top+.card{margin-top:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;box-shadow:5px 5px 0 var(--sh);margin-bottom:18px}
+.pill{display:inline-block;background:#0f1f3d;color:#fff;font-size:15px;font-weight:800;padding:6px 18px;border-radius:10px}
+.q{font-size:22px;font-weight:700;line-height:1.4;margin:18px 0 20px}
+.opt{display:flex;align-items:stretch;gap:0;width:100%;text-align:left;font-size:18px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:0;margin-bottom:12px;cursor:pointer;overflow:hidden;box-shadow:4px 4px 0 var(--sh);transition:transform .1s,box-shadow .1s}
+.opt b{flex:none;width:52px;display:grid;place-items:center;color:#fff;font:700 18px "JetBrains Mono",ui-monospace,monospace;border-right:2px solid var(--line)}
+.opt:nth-of-type(1) b{background:#1e4a9c}.opt:nth-of-type(2) b{background:#3d73c4}.opt:nth-of-type(3) b{background:#7096d8}
+.opt span{padding:14px 16px}
+.opt.on{background:#fff4c9;color:#0f1f3d;transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.opt:focus-visible,.btn:focus-visible,.g:focus-visible,.key:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.btn{font-weight:800;font-size:16px;background:var(--pri);color:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 24px;cursor:pointer;box-shadow:4px 4px 0 var(--sh)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+:root:not([data-theme="light"]) .btn:not(.ghost):not(.fin){color:#0b1429}
+.btn.ghost{background:var(--card);color:var(--ink)}.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.nav{display:flex;gap:12px;margin-bottom:20px}.nav .btn{flex:1}
+.fin{width:100%;background:var(--red);color:#fff!important;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.g{font:600 12px "JetBrains Mono",ui-monospace,monospace;padding:8px 0;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}
+.g.d{background:var(--pri);color:#fff;border-color:var(--line)}.g.c{background:var(--yel);color:#0f1f3d;border-color:var(--line)}
+.tm{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:flex-start;padding:6px 0 0}
+.tm span{background:#0f1f3d;color:#fff;font-weight:800;font-size:17px;padding:5px 16px;border-radius:10px;box-shadow:4px 4px 0 var(--pri);font-variant-numeric:tabular-nums}
+.tm span.low{background:var(--red);box-shadow:4px 4px 0 #0f1f3d}
+.bar{height:5px;background:var(--grid);border-radius:9px;margin:12px 0 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pri)}
+input[type=text]{width:100%;font:700 18px Bitter,Georgia,serif;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--sh)}
+.err{color:var(--bad);font:600 12px "JetBrains Mono",ui-monospace,monospace;min-height:20px;margin:10px 0}
+.info{display:flex;gap:12px;margin:12px 0;font-size:15px}.info b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-family:Bitter,Georgia,serif}
+.muted{color:var(--mut);font-size:14px}
+.tbl{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;background:var(--card)}
+.tbl div{text-align:center;padding:6px 0;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.tbl b{display:block;font:700 13px "JetBrains Mono",ui-monospace,monospace;color:#fff;background:var(--pri);margin:-6px 0 4px;padding:2px 0}.tbl span{font-size:26px;line-height:1.2}
+.sq{display:flex;justify-content:center;align-items:center;gap:22px;font-size:60px;padding:14px 0;font-weight:800;font-family:Bitter,Georgia,serif}.sq i{font-style:normal;color:var(--pri);font-size:36px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.key{font:700 24px Bitter,Georgia,serif;padding:14px 0;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--sh)}.key:active{background:var(--yel);color:#0f1f3d;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+.note{background:var(--yel);color:#0f1f3d;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:700 15px Bitter,Georgia,serif;margin-bottom:14px;box-shadow:3px 3px 0 var(--sh)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stat{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:3px 3px 0 var(--sh)}.stat b{display:block;font-size:26px;line-height:1.2}.stat span{font:600 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mut);text-transform:uppercase}
+.res h3{margin:20px 0 4px;font-size:18px;border-left:5px solid var(--yel);padding-left:10px}.res p{margin:0 0 6px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:800;color:var(--pri)}
+.rv{padding:10px 0;border-bottom:1px solid var(--grid);font-size:14px}.rv u{text-decoration:none;color:var(--ok);font-weight:800}.rv s{color:var(--bad)}
+#modal{position:fixed;inset:0;background:rgba(15,31,61,.6);display:none;place-items:center;padding:20px;z-index:20}#modal.on{display:grid}
+#modal .card{max-width:380px;margin:0}#modal .nav{margin:16px 0 0}
+@media(max-width:420px){.grid{grid-template-columns:repeat(8,1fr)}h1{font-size:26px}}
+@media(min-width:560px){.tbl{grid-template-columns:repeat(10,1fr)}}
+@media print{.nav,.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"><div class="card"><p id="mt" style="font-weight:800;font-size:17px;margin:0"></p><div class="nav"><button class="btn ghost" id="mn">Kembali</button><button class="btn" id="my">Ya, akhiri</button></div></div></div>
+<script>
+const SYM=["∨","Ǝ","Γ","Θ","Ŧ","Φ","Ә","∞","Ƶ","Ʒ"],LT=["A","B","C"];
+const RAW=`Pisau tumpul melukai lebih sering dari pisau tajam|lebih berbahaya|Pisau tumpul|Pisau tajam|Pisau lipat
+Kota terang benderang, bintang tak terlihat|penutup langit|Polusi cahaya|Awan malam|Bulan sabit
+Perut kenyang, mata mengantuk, tubuh lemas|pembajak energi|Pencernaan|Pernapasan|Penglihatan
+Kopi habis tiga gelas, kantuk tetap datang|penipu rasa lelah|Kafein|Gula|Air putih
+Kereta melaju stabil, penumpang merasa diam|pengecoh|Kecepatan konstan|Rem mendadak|Tikungan
+Lampu kota menyala, kunang-kunang menghilang|pengusir|Cahaya buatan|Suara kendaraan|Aspal
+Rumah tertutup rapat, udara pengap|musuh kesehatan|Sirkulasi buruk|Dinding tebal|Atap rendah
+Kolam tenang, jentik nyamuk bertambah|sarang|Air tergenang|Air mengalir|Air laut
+Minum air laut, dahaga makin menjadi|penyebab|Kadar garam|Gelombang|Ikan
+Roda berputar sangat cepat, jari-jari tampak diam|pengecoh mata|Frekuensi putaran|Warna roda|Ukuran roda
+Siswa begadang tiap malam, nilai justru turun|penghambat|Kurang tidur|Buku tebal|Lampu belajar
+Dompet tebal, hati tetap gelisah|kekosongan|Rasa cukup|Uang receh|Kartu ATM
+Diskon besar, tabungan justru menipis|pemburu dompet|Godaan belanja|Kasir|Pintu toko
+Orang pintar jarang bertanya, ilmunya mandek|penghalang belajar|Gengsi|Buku tebal|Guru galak
+Pagi cerah, embun cepat hilang|penguap|Panas matahari|Angin malam|Daun
+Berlari di tempat, napas tersengal, tak beranjak|sia-sia|Gerak tanpa arah|Napas panjang|Sepatu baru
+Alarm berbunyi tiap hari, pemiliknya tetap terlelap|penumpul peringatan|Pembiasaan|Baterai lemah|Nada dering
+Bumbu terlalu banyak, rasa asli hilang|penutup rasa|Penyedap berlebihan|Api kecil|Panci besar
+Cermin bersih, tulisan tampak terbalik|pembalik|Pantulan|Cahaya lampu|Bingkai
+Terlalu banyak pilihan, pembeli justru bingung|beban|Kelumpuhan memilih|Harga murah|Kasir cepat
+Tepuk tangan riuh, pemain merasa kosong|sumber kehampaan|Pujian tanpa makna|Panggung|Lampu
+Orang kaya tampil sederhana, orang berutang tampil mewah|penipu penampilan|Gaya hidup|Pekerjaan|Alamat
+Buah matang di dahan, biji tersebar jauh|penyebar biji|Burung|Dahan|Embun
+Hujan lebat tak berhenti, got meluap|biang banjir|Saluran tersumbat|Awan hitam|Payung rusak
+Anak dipuji berlebihan, enggan mencoba hal baru|pengunci keberanian|Takut mengecewakan|Mainan banyak|Sepatu sempit
+Es krim meleleh di tangan, tangan lengket|pengubah wujud|Panas tubuh|Cone|Sendok
+Jam dinding berhenti tepat tengah hari|sumber kesalahan waktu|Baterai habis|Matahari|Dinding
+Pohon tinggi tumbang diterpa angin, rumput kecil selamat|pemenang|Kelenturan|Kekuatan|Ketinggian
+Pejabat jujur dimusuhi di kantor yang korup|ancaman|Kebenaran|Gaji|Atasan
+Semut berbaris rapi menuju satu titik|penuntun|Jejak feromon|Matahari|Angin
+Kamar rapi, benda hilang saat dibutuhkan|pelupa tempat|Ingatan|Lemari|Lampu
+Rem sepeda berdecit setelah hujan|penyebab bunyi|Gesekan basah|Rantai|Pedal
+Bayi menangis saat lapar, belum bisa bicara|bahasa|Isyarat|Lagu|Dongeng
+Es mencair di gelas penuh, air tidak meluap|penjelas|Volume es dalam air|Suhu ruangan|Bentuk gelas
+Lampu merah lebih lama dari hijau, antrean memanjang|pemicu|Durasi sinyal|Warna lampu|Zebra cross
+Padi berisi menunduk, padi kosong menengadah|pelajaran|Makin berilmu makin rendah hati|Padi tumbuh di sawah|Petani rajin menanam
+Tong kosong nyaring bunyinya|cerminan|Banyak bicara sedikit isi|Tukang tong|Pemukul tong
+Air tenang tampak diam, tetapi menghanyutkan|pertanda|Arus kuat di bawah|Ikan besar|Batu karang
+Burung hantu aktif malam, siang bersembunyi|keunggulan|Mata peka gelap|Sayap lebar|Paruh bengkok
+Kaktus jarang disiram, tetap hijau|penyimpan|Batang berair|Duri tajam|Akar pendek
+Kapal besi raksasa bisa mengapung|alasan|Gaya apung|Warna cat|Mesin kuat
+Garam ditabur di es batu, es cepat mencair|pemicu|Titik beku turun|Suhu ruangan naik|Es retak
+Kapas basah lebih berat dari kapas kering|penambah|Air|Udara|Serat
+Orang sehat lupa bersyukur, orang sakit rindu sehat|pengingat|Kehilangan|Rutinitas|Libur
+Cermin cekung memperbesar bayangan|pemusat cahaya|Permukaan melengkung|Lampu terang|Bingkai tebal
+Kucing jatuh selalu mendarat berdiri|penyeimbang|Refleks tubuh|Cakar|Kumis
+Magnet menarik paku tetapi tidak menarik kayu|penentu|Sifat bahan|Ukuran benda|Warna
+Telur direbus terlalu lama, kuning telur kehijauan|penyebab|Reaksi belerang|Garam|Panci
+Karet dipanaskan, melunak|pelemas|Panas|Tekanan|Cahaya
+Orang lapar mudah marah|dalang|Gula darah rendah|Udara dingin|Kursi keras
+Siang terasa pendek saat bahagia, malam terasa panjang saat resah|pemanjang waktu|Persepsi|Jam dinding|Kalender
+Musik riang di toko, pembeli betah berlama-lama|pengatur langkah|Tempo musik|Warna rak|Harga label
+Wangi roti di depan toko, orang tergoda masuk|pemancing|Aroma|Papan nama|Etalase kaca
+Teriakan tak didengar, bisikan diperhatikan|penarik|Rasa penasaran|Volume|Jarak
+Daun jatuh di air, riak membesar|penyebar|Gelombang|Arus|Dasar kolam
+Orang jujur tak perlu mengingat kebohongan|keuntungan|Pikiran ringan|Banyak teman|Gaji tinggi
+Pelari maraton tak memulai dengan sprint|strategi|Mengatur tenaga|Sepatu mahal|Jalur pendek
+Anak bungsu sering manja, anak sulung sering sungkan|pembentuk|Posisi dalam keluarga|Ukuran kamar|Hari lahir
+Ikan di kolam kecil tampak besar|penentu kesan|Pembanding|Umpan|Air jernih
+Gelas setengah isi, dua orang menilai berbeda|perbedaan terletak pada|Cara pandang|Volume air|Bentuk gelas
+Lampu hemat energi menyala, tagihan listrik turun|penyelamat|Daya rendah|Saklar|Kabel panjang
+Sapu lidi, tiap helai rapuh, ikatannya kuat|pelajaran|Persatuan|Kebersihan|Kesabaran
+Kunci kecil membuka gembok besar|pembuka|Kecocokan|Ukuran|Berat
+Bunga mekar tengah malam, serangga malam datang|pemanggil|Aroma pekat|Embun|Bulan
+Tangga yang tak dipakai berdebu, yang dipakai bersih|pembersih|Pemakaian|Hujan|Cat
+Ponsel dicas semalaman, baterai cepat rusak|perusak|Panas berlebih|Kabel pendek|Layar terang
+Sungai berkelok, aliran melambat|pengatur|Kemiringan lahan|Warna air|Ikan
+Lemari tua berderit saat dibuka|penyebab|Engsel kering|Pintu tipis|Kunci
+Hutan bakau tumbuh, abrasi berkurang|penahan|Akar|Daun|Buah
+Tinggal dekat bandara, lama-lama tak terganggu bising|pengubah rasa|Adaptasi|Telinga tuli|Jendela rapat
+Uang dicetak berlebihan, harga barang naik|pemicu|Inflasi|Deflasi|Subsidi
+Penjual sepi, harga diturunkan, pembeli datang|penarik|Penurunan harga|Etalase|Papan reklame
+Menabung kecil-kecil, setahun menjadi besar|pengumpul|Konsistensi|Keberuntungan|Warisan
+Tikus kota pandai membuka bungkus makanan|pengajar|Kebutuhan bertahan|Sekolah|Perangkap
+Pekerja lembur terus, hasil menurun|penyebab|Kelelahan|Gaji naik|Ruangan luas
+Lidah kering, bibir pecah, kulit mengelupas|pertanda|Dehidrasi|Alergi|Kedinginan
+Jalan raya mulus, kecelakaan bertambah|pemicu|Kecepatan berlebih|Aspal baru|Lampu jalan
+Pagar tinggi, maling tetap masuk|kelemahan|Penjaga lalai|Cat pagar|Warna gerbang
+Guru tegas, murid disiplin|pembentuk|Konsistensi aturan|Papan tulis|Kapur
+Satu orang tertawa, rekan ikut tertawa|penular|Emosi|Lelucon|Ruangan
+Pohon tua tetap berbuah lebat|penyokong|Akar dalam|Daun lebat|Batang besar
+Awan hitam, burung pulang, serangga terbang rendah|pertanda|Hujan akan turun|Siang panjang|Malam datang
+Cangkir retak halus, teh merembes pelan|kebocoran|Retak halus|Teh panas|Tatakan
+Pengemudi lelah tak sadar terlelap sesaat|bahaya|Microsleep|Radio keras|Ban aus
+Tanaman layu padahal disiram tiap hari|penyebab tak terduga|Air berlebih|Cahaya|Pot cantik
+Tong sampah tertutup rapat, bau tetap keluar|pelepas bau|Gas pembusukan|Plastik|Tutup
+Orang tertekan makan banyak padahal tak lapar|pemicu|Emosi|Piring besar|Dapur
+Danau beku di atas, ikan hidup di bawah|penyelamat|Lapisan es sebagai selimut|Ikan tebal|Air hangat dari atas
+Terlalu percaya diri, mudah salah menilai|penyebab|Kurang kesadaran diri|Mata minus|Pengalaman
+Kunci diputar terus tetapi pintu tak terbuka|pesan|Salah kunci|Pintu tua|Rumah besar
+Obat yang sama, dosis berlebih berbahaya|pembeda|Takaran|Warna|Rasa
+Petani menunggu hujan, nelayan menunggu angin|kesamaan|Bergantung alam|Rumah dekat|Profesi
+Sinar tipis melewati prisma terpecah warna|pemecah|Pembiasaan|Kaca tebal|Lampu
+Kopi dingin terasa lebih pahit|pengubah rasa|Suhu|Gula|Cangkir
+Berhenti merokok, batuk justru makin sering|penjelas|Paru membersihkan diri|Obat batuk|Udara dingin
+Sepeda diam akan jatuh, berjalan tetap stabil|penyeimbang|Gerak maju|Rem|Rantai
+Kapal selam menyelam dalam, tekanan makin besar|ancaman|Tekanan air|Cahaya|Garam
+Lilin dalam toples tertutup, apinya padam sendiri|pemadam|Habisnya oksigen|Sumbu pendek|Kaca tebal
+Gelas dingin berembun di luar, padahal tidak bocor|asal tetesan|Uap udara yang mengembun|Rembesan kaca|Es yang pecah
+Orang berbohong sering menghindari tatapan, bicara terlalu rinci|pembocor|Beban pikiran|Warna mata|Suara serak`.split("\n").map(l=>l.split("|"));
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={ph:"h"};
+const head=l=>`<header class="top"><div class="brand"><span class="dot"></span>Tryout Psikotes 2027</div><div class="lbl">${l}</div></header>`;
+const timer=()=>`<div class="tm"><span id="tm">60:00</span></div><div class="bar"><i id="pg"></i></div>`;
+const symTable=()=>`<div class="tbl">${SYM.map((s,i)=>`<div><b>${i}</b><span>${s}</span></div>`).join("")}</div>`;
+function ask(msg,yes){$("#mt").textContent=msg;$("#modal").classList.add("on");$("#mn").onclick=()=>$("#modal").classList.remove("on");$("#my").onclick=()=>{$("#modal").classList.remove("on");yes()}}
+
+function home(){
+ S={ph:"h"};
+ app.innerHTML=head("Seleksi 2027")+`<section class="card"><input type="text" id="nm" placeholder="Nama lengkap" autocomplete="name"><div class="err" id="er"></div>
+ <div class="info"><b>1</b><div><strong>Asosiasi kata</strong><br><span class="muted">100 soal berbeda, 60 menit. Pilih A, B, atau C.</span></div></div>
+ <div class="info"><b>2</b><div><strong>Kecermatan simbol</strong><br><span class="muted">60 menit, soal terus berganti sampai waktu habis.</span></div></div>
+ <p class="muted">Tes kedua otomatis menyusul setelah tes pertama selesai. Setelah keduanya selesai, kamu mendapat pembahasan psikologis. Jangan tutup atau muat ulang halaman selama tes.</p>
+ <button class="btn" id="go" style="width:100%">Mulai tes asosiasi kata</button></section>`;
+ const go=()=>{const n=$("#nm").value.trim();if(n.length<3){$("#er").textContent="Isi nama lengkap minimal 3 huruf dulu ya.";$("#nm").focus();return}startW(n)};
+ $("#go").onclick=go;$("#nm").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+
+function startW(name){
+ S={name,ph:"w",i:0,dl:Date.now()+36e5,ws:Date.now(),qs:shuf(RAW.map(q=>({s:q[0]+", maka yang saya anggap "+q[1]+" adalah:",c:q[2],o:shuf([q[2],q[3],q[4]]),a:null})))};
+ drawW();
+}
+function drawW(){
+ const q=S.qs[S.i];
+ app.innerHTML=head("Asosiasi kata")+timer()+`<section class="card"><span class="pill">SOAL ${S.i+1} DARI 100</span><p class="q">${esc(q.s)}</p>
+ ${q.o.map((o,k)=>`<button class="opt${q.a===o?" on":""}" data-o="${k}"><b>${LT[k]}</b><span>${esc(o)}</span></button>`).join("")}</section>
+ <div class="nav"><button class="btn ghost" id="pv"${S.i?"":" disabled"}>Sebelumnya</button><button class="btn" id="nx"${S.i<99?"":" disabled"}>Berikutnya</button></div>
+ <div class="grid">${S.qs.map((x,k)=>`<button class="g${x.a?" d":""}${k===S.i?" c":""}" data-k="${k}" aria-label="Soal ${k+1}">${k+1}</button>`).join("")}</div>
+ <button class="btn fin" id="fn">Selesai tes asosiasi kata</button>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.a=q.o[+b.dataset.o];drawW()});
+ document.querySelectorAll(".g").forEach(b=>b.onclick=()=>{S.i=+b.dataset.k;drawW();scrollTo(0,0)});
+ $("#pv").onclick=()=>{S.i--;drawW();scrollTo(0,0)};$("#nx").onclick=()=>{S.i++;drawW();scrollTo(0,0)};
+ $("#fn").onclick=()=>{const u=S.qs.filter(x=>x.a===null).length;ask(u?`Masih ada ${u} soal belum dijawab. Akhiri tes asosiasi kata sekarang?`:"Akhiri tes asosiasi kata sekarang?",endW)};
+ tick();
+}
+function endW(){if(S.ph!=="w")return;S.we=Date.now();S.ph="si";scrollTo(0,0);
+ app.innerHTML=head("Tes 2 dari 2")+`<h1>Tes asosiasi kata selesai. Lanjut ke <mark>kecermatan simbol</mark></h1>
+ <section class="card"><p>Setiap simbol mewakili satu angka 0 sampai 9 sesuai tabel. Soal menampilkan dua simbol dengan tanda +. Jumlahkan nilai kedua simbol, lalu tekan angka hasilnya. Jika hasilnya 10 atau lebih, tekan angka satuannya. Soal otomatis berganti setelah kamu menjawab.</p>${symTable()}
+ <p><strong>Contoh</strong></p><div class="sq">Φ <i>+</i> Γ <i>=</i> 7</div><p class="muted">Φ bernilai 5 dan Γ bernilai 2, jadi 5 + 2 = 7. Durasi 60 menit, soal tidak terbatas sampai waktu habis.</p>
+ <button class="btn" id="gs" style="width:100%">Mulai tes kecermatan simbol</button></section>`;
+ $("#gs").onclick=startS;
+}
+
+function startS(){S.ph="s";S.dl=Date.now()+36e5;S.ss=Date.now();S.log=[];newQ();
+ app.innerHTML=head("Kecermatan simbol")+timer()+`<section class="card" style="margin-top:14px"><span class="pill" id="cn"></span>${symTable()}<div class="sq" id="sq"></div></section>
+ <div class="keys">${SYM.map((_,i)=>`<button class="key" data-d="${i}">${i}</button>`).join("")}</div>
+ <button class="btn fin" id="fs">Selesai tes kecermatan simbol</button>`;
+ document.querySelectorAll(".key").forEach(b=>b.onclick=()=>press(+b.dataset.d));
+ $("#fs").onclick=()=>ask("Akhiri tes kecermatan simbol sekarang? Hasil akhir akan ditampilkan.",endS);
+ drawQ();tick();
+}
+function newQ(){S.a=Math.random()*10|0;S.b=Math.random()*10|0}
+function drawQ(){$("#sq").innerHTML=`${SYM[S.a]} <i>+</i> ${SYM[S.b]} <i>=</i> ?`;$("#cn").textContent="SOAL KE-"+(S.log.length+1)}
+function press(d){if(S.ph!=="s")return;S.log.push(d===(S.a+S.b)%10);newQ();drawQ()}
+document.addEventListener("keydown",e=>{if(S.ph==="s"&&/^[0-9]$/.test(e.key)&&!$("#modal").classList.contains("on"))press(+e.key)});
+function endS(){if(S.ph!=="s")return;S.se=Date.now();S.ph="r";result()}
+
+function tick(){
+ if(S.ph!=="w"&&S.ph!=="s")return;
+ const r=Math.max(0,S.dl-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r/1e3)%60,t=$("#tm"),p=$("#pg");
+ if(t){t.textContent=m+":"+String(s).padStart(2,"0");t.classList.toggle("low",r<3e5)}
+ if(p)p.style.width=(100*(1-r/36e5))+"%";
+ if(r<=0){S.ph==="w"?endW():endS()}
+}
+setInterval(tick,250);
+
+const band=(v,a)=>v>=80?a[0]:v>=60?a[1]:v>=40?a[2]:a[3];
+function result(){
+ scrollTo(0,0);
+ const ok=S.qs.filter(x=>x.a===x.c).length,ans=S.qs.filter(x=>x.a!==null).length,wr=ans?ok/ans*100:0;
+ const n=S.log.length,so=S.log.filter(Boolean).length,sa=n?so/n*100:0,min=Math.max((S.se-S.ss)/6e4,.5),spm=n/min;
+ const h=n>>1,A=S.log.slice(0,h),B=S.log.slice(h),pa=A.length?A.filter(Boolean).length/A.length*100:0,pb=B.length?B.filter(Boolean).length/B.length*100:0,diff=pb-pa;
+ const p1=band(ok,["Kemampuan berpikir asosiatif dan verbal kamu tergolong sangat baik. Kamu cepat menangkap hubungan antara gambaran situasi dan peran yang dimaksud, serta tidak mudah terkecoh pilihan yang tampak masuk akal tetapi keliru.","Kemampuan berpikir asosiatif kamu baik. Kamu umumnya mampu membaca petunjuk tersirat pada soal, hanya sesekali terkecoh oleh pilihan yang mirip.","Kemampuan asosiasi kamu cukup. Kamu bisa menangkap pola sederhana, tetapi pada soal berlapis kamu masih sering memilih jawaban yang hanya cocok secara harfiah.","Kemampuan asosiasi kata masih perlu dilatih. Kamu cenderung membaca soal secara literal, padahal soal ini meminta kamu menghubungkan gejala dengan penyebab atau peran."]);
+ const p2=ans<60?`Hanya ${ans} dari 100 soal yang terjawab. Ini menunjukkan kecenderungan sangat berhati-hati atau mudah tertahan saat ragu. Latih keberanian mengambil keputusan dengan batas waktu yang tegas.`:wr<50?`Kamu menjawab ${ans} soal, tetapi ketepatannya baru ${Math.round(wr)} persen. Pola ini sering muncul pada orang yang terburu-buru atau mengandalkan kesan pertama. Luangkan beberapa detik untuk menguji tiap pilihan.`:`Kamu menjawab ${ans} soal dengan ketepatan ${Math.round(wr)} persen. Keseimbangan antara kecepatan dan ketepatan keputusan kamu terjaga dengan baik.`;
+ const p3=(n<5?"Jumlah jawaban simbol sangat sedikit sehingga hasil ini belum bisa dibaca dengan baik. ":"")+band(sa,["Ketelitian kamu sangat tinggi: hampir semua penjumlahan simbol tepat.","Ketelitian kamu baik dan kamu relatif jarang salah membaca simbol.","Ketelitian kamu cukup, tetapi kesalahan masih muncul saat kamu mempercepat ritme.","Ketelitian kamu masih rendah. Kemungkinan kamu belum hafal tabel sehingga perlu sering menoleh, atau mengejar kecepatan tanpa memeriksa."])+` Kecepatan kerja kamu ${Math.round(spm)} soal per menit, tergolong ${spm>=25?"cepat":spm>=15?"sedang":"lambat"}.`;
+ const p4=n<10?"Data terlalu sedikit untuk menilai stabilitas konsentrasi.":diff<=-10?`Ketepatan kamu turun sekitar ${Math.round(-diff)} poin pada paruh akhir tes. Ini tanda daya tahan konsentrasi mulai menurun saat lelah atau bosan. Latihan rutin dengan durasi bertahap akan membantu.`:diff>=5?`Ketepatan kamu naik sekitar ${Math.round(diff)} poin pada paruh akhir. Kamu butuh waktu pemanasan, tetapi mampu beradaptasi dan menjadi lebih fokus seiring waktu.`:"Ketepatan kamu stabil dari awal sampai akhir. Ini menandakan daya tahan konsentrasi dan ketahanan terhadap tekanan yang baik.";
+ const p5=`Fokus latihan: ${ok<60?"perbanyak soal asosiasi dan biasakan menjelaskan hubungan antarkata dengan kalimat sendiri. ":""}${sa<80?"hafalkan tabel simbol agar tidak perlu menoleh. ":""}${spm<15?"naikkan ritme secara bertahap tanpa mengorbankan ketepatan. ":""}${ok>=60&&sa>=80&&spm>=15?"pertahankan ritme latihan dan coba tambah simulasi dalam kondisi lelah. ":""}`;
+ const wrong=S.qs.filter(x=>x.a!==x.c);
+ app.innerHTML=head("Hasil dan pembahasan")+`<h1>Selamat, <mark>${esc(S.name)}</mark>. Tes selesai</h1>
+ <section class="card res"><div class="note">Harap screenshot hasil ini, lalu kirimkan ke tutor pembimbing.</div><span class="pill">RINGKASAN</span>
+ <div class="stats"><div class="stat"><b>${ok}/100</b><span>Asosiasi kata benar</span></div><div class="stat"><b>${ans}</b><span>Soal asosiasi terjawab</span></div><div class="stat"><b>${so}/${n}</b><span>Simbol benar</span></div><div class="stat"><b>${Math.round(spm)}/mnt</b><span>Kecepatan simbol</span></div></div>
+ <h3>Berpikir asosiatif dan verbal</h3><p>${p1}</p><h3>Ketepatan mengambil keputusan</h3><p>${p2}</p>
+ <h3>Ketelitian dan kecepatan</h3><p>${p3}</p><h3>Stabilitas konsentrasi dan ketahanan kerja</h3><p>${p4}</p><h3>Saran pengembangan</h3><p>${p5}</p>
+ <p class="muted">Pembahasan ini hasil simulasi latihan dan bukan diagnosis psikologis resmi. Gunakan sebagai bahan refleksi dan arah belajar.</p>
+ <details><summary>Lihat soal asosiasi yang kurang tepat (${wrong.length})</summary>${wrong.map(x=>`<div class="rv">${esc(x.s)}<br>Jawabanmu: <s>${x.a===null?"tidak dijawab":esc(x.a)}</s> &nbsp; Jawaban tepat: <u>${esc(x.c)}</u></div>`).join("")||"<p>Semua jawaban tepat.</p>"}</details></section>
+ <div class="note" style="margin-top:4px">Harap screenshot hasil ini, lalu kirimkan ke tutor pembimbing.</div><button class="btn" id="rs" style="width:100%">Ulangi tryout</button>`;
+ $("#rs").onclick=home;
+}
+home();
+</script>
+</body>
+</html>
